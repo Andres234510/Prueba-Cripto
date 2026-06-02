@@ -2,6 +2,11 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CryptoApiController;
+
+Route::get('/api/dashboard', [CryptoApiController::class, 'getDashboardData']);
+
+Route::get('/api/crypto/{symbol}/history', [CryptoApiController::class, 'getHistory']);
 
 Route::get('/', function () {
     return view('welcome');
